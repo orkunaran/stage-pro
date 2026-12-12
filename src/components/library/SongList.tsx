@@ -31,7 +31,9 @@ interface SongListProps {
   pendingBandCode?: string | null;
   songs: Song[];
   setlists?: Setlist[];
-  onSelectSong: (song: Song) => void;
+  // orderedIds: arşivde o an görünen sıra (arama + sıralama); sahnede
+  // şarkılar arası geçiş bu sırayla yapılır.
+  onSelectSong: (song: Song, orderedIds?: string[]) => void;
   onEditSong: (song: Song) => void;
   onCreateSong: () => void;
   onDeleteSong: (id: string) => void;
@@ -272,7 +274,7 @@ export const SongList: React.FC<SongListProps> = ({
         zIndex: isMobile ? 100 : 'auto',
         transform: isMobile && !isDrawerOpen ? 'translateX(-100%)' : 'translateX(0)',
         transition: 'transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), width 0.22s ease, padding 0.22s ease',
-        paddingTop: isMobile ? 'max(20px, env(safe-area-inset-top))' : '20px',
+        paddingTop: 'max(20px, env(safe-area-inset-top))',
         paddingBottom: isMobile ? 'max(20px, env(safe-area-inset-bottom))' : '20px',
         overflow: !isMobile && isSidebarCollapsed ? 'hidden' : 'visible',
         flexShrink: 0,
@@ -441,7 +443,7 @@ export const SongList: React.FC<SongListProps> = ({
           title="Sol Menüyü Göster"
           style={{
             position: 'fixed',
-            top: '20px',
+            top: 'max(20px, calc(env(safe-area-inset-top) + 8px))',
             left: '16px',
             background: '#18181b',
             border: '1px solid #3f3f46',
@@ -463,7 +465,7 @@ export const SongList: React.FC<SongListProps> = ({
       <div style={{ 
         flex: 1, 
         padding: isMobile ? '16px 14px' : '40px', 
-        paddingTop: isMobile ? 'max(16px, env(safe-area-inset-top))' : '40px',
+        paddingTop: isMobile ? 'max(16px, env(safe-area-inset-top))' : 'max(40px, calc(env(safe-area-inset-top) + 24px))',
         paddingBottom: isMobile ? 'max(16px, env(safe-area-inset-bottom))' : '40px',
         overflowY: 'auto',
         minWidth: 0,
@@ -668,7 +670,7 @@ export const SongList: React.FC<SongListProps> = ({
 
                   <div style={{ display: 'flex', gap: '8px', justifyContent: isMobile ? 'flex-end' : 'flex-start' }}>
                     <button
-                      onClick={() => onSelectSong(song)}
+                      onClick={() => onSelectSong(song, filteredSongs.map(s => s.id))}
                       style={{ background: '#059669', color: '#fff', border: 'none', padding: '6px 14px', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', flex: isMobile ? 1 : 'none', justifyContent: 'center' }}
                     >
                       <Play size={14} /> Sahne

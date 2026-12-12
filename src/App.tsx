@@ -154,6 +154,9 @@ export default function App() {
   // Setlist içindeki konum App'te tutulur: "Düzenle" sonrası sahne yeniden
   // açıldığında kaybolmaz; yeni setlist başlatılınca 0'a döner.
   const [setlistIndex, setSetlistIndex] = useState(0);
+  // Arşivden sahneye geçildiğinde arşivin o anki sırası (arama + sıralama).
+  // Setlist yokken sahnede ileri/geri bu sırayla gidilir.
+  const [librarySequence, setLibrarySequence] = useState<string[] | null>(null);
   const [viewMode, setViewMode] = useState<'library' | 'setlists' | 'stage' | 'editor'>('library');
   const [editor, setEditor] = useState<EditorState>(null);
 
@@ -870,10 +873,17 @@ export default function App() {
     );
   } else if (viewMode === 'stage') {
     const activeSetlist = activeSetlistId ? setlists.find(s => s.id === activeSetlistId) || null : null;
+    // Setlist yoksa arşiv sırasından sanal bir liste kur (silinmiş şarkılar hariç).
+    const libraryItems = !activeSetlist && librarySequence
+      ? librarySequence.filter(id => songs.some(s => s.id === id)).map(id => ({ type: 'song' as const, songId: id }))
+      : [];
+    const stageSetlist: Setlist | null = activeSetlist
+      || (libraryItems.length > 1 ? { id: '__library__', name: 'Arşiv', items: libraryItems } : null);
     view = (
       <StageViewer
         song={activeSong}
-        activeSetlist={activeSetlist}
+        activeSetlist={stageSetlist}
+        isLibrarySequence={!activeSetlist && !!stageSetlist}
         songsList={songs}
         setlistIndex={setlistIndex}
         onSetlistIndexChange={setSetlistIndex}
@@ -886,6 +896,7 @@ export default function App() {
         onSelectSongDirectly={(selectedSong) => {
           setActiveSongId(selectedSong.id);
           setActiveSetlistId(null);
+          setLibrarySequence(null);
         }}
         members={activeWorkspace.members || []}
         activeMemberId={activeMemberId}
@@ -911,9 +922,12 @@ export default function App() {
         pendingBandCode={new URLSearchParams(window.location.search).get('band')}
         songs={songs}
         setlists={setlists}
-        onSelectSong={(song) => {
+        onSelectSong={(song, orderedIds) => {
           setActiveSongId(song.id);
           setActiveSetlistId(null);
+          const seq = orderedIds && orderedIds.length > 0 ? orderedIds : songs.map(s => s.id);
+          setLibrarySequence(seq);
+          setSetlistIndex(Math.max(0, seq.indexOf(song.id)));
           setViewMode('stage');
         }}
         onEditSong={(song) => openEditor(song, 'library')}

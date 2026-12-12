@@ -30,6 +30,8 @@ interface StageViewerProps {
   //    her zaman ilk şarkıdan başlar — ikisi birbirine karışmaz.
   setlistIndex?: number;
   onSetlistIndexChange?: (index: number) => void;
+  // activeSetlist aslında arşiv sırasından kurulmuş sanal bir listeyse true.
+  isLibrarySequence?: boolean;
   // Kişiye özel görüntüleme tercihleri (punto, çift sütun, kaydırma hızı/
   // gecikmesi). Bu cihazda "kimin görüntülediği" seçilince, o kişinin
   // Supabase'de saklı tercihleri buradan okunur; değişiklik yapıldığında
@@ -74,6 +76,7 @@ export const StageViewer: React.FC<StageViewerProps> = ({
   onSelectSongDirectly,
   setlistIndex,
   onSetlistIndexChange,
+  isLibrarySequence = false,
   members = [],
   activeMemberId,
   onSelectMember,
@@ -372,7 +375,7 @@ export const StageViewer: React.FC<StageViewerProps> = ({
   const canGoNext = !!activeSetlist && itemsCount > 0 && (detourSongId ? true : currentSetlistIndex < itemsCount - 1);
   const nextItemLabel = (() => {
     if (!activeSetlist) return '';
-    if (detourSongId) return 'Setliste dön';
+    if (detourSongId) return isLibrarySequence ? 'Listeye dön' : 'Setliste dön';
     const next = activeSetlist.items[currentSetlistIndex + 1];
     if (!next) return '';
     if (next.type === 'break') return next.breakTitle || 'Ara';
@@ -722,7 +725,7 @@ export const StageViewer: React.FC<StageViewerProps> = ({
               borderRadius: '6px', 
               border: '1px solid #3f3f46' 
             }}>
-              {detourSongId ? 'Setlist dışı' : `#${Math.min(currentSetlistIndex, Math.max(itemsCount - 1, 0)) + 1}/${itemsCount}`}
+              {detourSongId ? (isLibrarySequence ? 'Liste dışı' : 'Setlist dışı') : `${isLibrarySequence ? 'Arşiv ' : '#'}${Math.min(currentSetlistIndex, Math.max(itemsCount - 1, 0)) + 1}/${itemsCount}`}
             </span>
           )}
 
@@ -875,12 +878,12 @@ export const StageViewer: React.FC<StageViewerProps> = ({
           data-no-swipe="true"
           style={{ background: '#1c1917', borderBottom: '1px solid #d97706', padding: '6px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '12px' }}
         >
-          <span style={{ color: '#fbbf24' }}>Setlist dışında bir şarkı açık. Setlistteki yeriniz korunuyor.</span>
+          <span style={{ color: '#fbbf24' }}>{isLibrarySequence ? 'Arşiv listesi dışında bir şarkı açık. Listedeki yeriniz korunuyor.' : 'Setlist dışında bir şarkı açık. Setlistteki yeriniz korunuyor.'}</span>
           <button
             onClick={() => setDetourSongId(null)}
             style={{ background: '#d97706', color: '#000', border: 'none', borderRadius: '6px', padding: '4px 10px', fontWeight: 'bold', fontSize: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}
           >
-            <Undo2 size={13} /> Setliste dön (#{currentSetlistIndex + 1})
+            <Undo2 size={13} /> {isLibrarySequence ? 'Listeye dön' : 'Setliste dön'} (#{currentSetlistIndex + 1})
           </button>
         </div>
       )}
@@ -996,7 +999,7 @@ export const StageViewer: React.FC<StageViewerProps> = ({
             <button
               data-no-swipe="true"
               onClick={() => goTo(-1)}
-              title={detourSongId ? 'Setliste dön' : 'Önceki'}
+              title={detourSongId ? (isLibrarySequence ? 'Listeye dön' : 'Setliste dön') : 'Önceki'}
               style={{ position: 'fixed', left: '4px', top: '50%', transform: 'translateY(-50%)', width: '34px', height: '64px', borderRadius: '10px', background: 'rgba(24, 24, 27, 0.6)', border: '1px solid rgba(63, 63, 70, 0.7)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 45, opacity: 0.6, padding: 0 }}
             >
               <ChevronLeft size={22} />

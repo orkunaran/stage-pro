@@ -257,7 +257,7 @@ export const SetlistManager: React.FC<SetlistManagerProps> = ({
         zIndex: isMobile ? 100 : 'auto',
         transform: isMobile && !isLeftDrawerOpen ? 'translateX(-100%)' : 'translateX(0)',
         transition: 'transform 0.28s cubic-bezier(0.4, 0, 0.2, 1)',
-        paddingTop: isMobile ? 'max(20px, env(safe-area-inset-top))' : '20px',
+        paddingTop: 'max(20px, env(safe-area-inset-top))',
         paddingBottom: isMobile ? 'max(20px, env(safe-area-inset-bottom))' : '20px',
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
@@ -378,7 +378,7 @@ export const SetlistManager: React.FC<SetlistManagerProps> = ({
             {/* Üst Bar */}
             <div style={{ 
               padding: isMobile ? '16px 14px' : '24px 32px', 
-              paddingTop: isMobile ? 'max(16px, env(safe-area-inset-top))' : '24px',
+              paddingTop: isMobile ? 'max(16px, env(safe-area-inset-top))' : 'max(24px, calc(env(safe-area-inset-top) + 12px))',
               borderBottom: '1px solid #27272a', 
               display: 'flex', 
               flexDirection: isMobile ? 'column' : 'row',
