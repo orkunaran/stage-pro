@@ -257,7 +257,7 @@ export const SetlistManager: React.FC<SetlistManagerProps> = ({
         zIndex: isMobile ? 100 : 'auto',
         transform: isMobile && !isLeftDrawerOpen ? 'translateX(-100%)' : 'translateX(0)',
         transition: 'transform 0.28s cubic-bezier(0.4, 0, 0.2, 1)',
-        paddingTop: 'max(20px, var(--top-inset))',
+        paddingTop: 'max(20px, var(--side-top-inset))',
         paddingBottom: isMobile ? 'max(20px, env(safe-area-inset-bottom))' : '20px',
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>

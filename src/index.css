@@ -1,9 +1,12 @@
 :root {
   /* Üstte bırakılacak güvenli boşluk (bkz. index.html'deki iPad betiği) */
   --top-inset: env(safe-area-inset-top, 0px);
+  /* Sol üstteki yan menüler için (iPad'de pencere düğmeleri tam bu köşede) */
+  --side-top-inset: env(safe-area-inset-top, 0px);
 }
 html.ipad-standalone {
   --top-inset: max(env(safe-area-inset-top, 0px), 34px);
+  --side-top-inset: max(env(safe-area-inset-top, 0px), 58px);
 }
 
 html, body {

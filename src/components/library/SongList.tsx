@@ -274,7 +274,7 @@ export const SongList: React.FC<SongListProps> = ({
         zIndex: isMobile ? 100 : 'auto',
         transform: isMobile && !isDrawerOpen ? 'translateX(-100%)' : 'translateX(0)',
         transition: 'transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), width 0.22s ease, padding 0.22s ease',
-        paddingTop: 'max(20px, var(--top-inset))',
+        paddingTop: 'max(20px, var(--side-top-inset))',
         paddingBottom: isMobile ? 'max(20px, env(safe-area-inset-bottom))' : '20px',
         overflow: !isMobile && isSidebarCollapsed ? 'hidden' : 'visible',
         flexShrink: 0,
