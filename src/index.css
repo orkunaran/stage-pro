@@ -1,3 +1,11 @@
+:root {
+  /* Üstte bırakılacak güvenli boşluk (bkz. index.html'deki iPad betiği) */
+  --top-inset: env(safe-area-inset-top, 0px);
+}
+html.ipad-standalone {
+  --top-inset: max(env(safe-area-inset-top, 0px), 34px);
+}
+
 html, body {
   height: 100%;
   overflow: hidden;

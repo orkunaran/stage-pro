@@ -695,7 +695,7 @@ export const StageViewer: React.FC<StageViewerProps> = ({
           background: '#121216', 
           borderBottom: '1px solid #27272a', 
           padding: '8px 12px',
-          paddingTop: 'max(8px, env(safe-area-inset-top))',
+          paddingTop: 'max(8px, var(--top-inset))',
           display: 'flex', 
           justifyContent: 'space-between', 
           alignItems: 'center', 

@@ -103,7 +103,7 @@ export const SongEditor: React.FC<SongEditorProps> = ({ song, isNew = false, onS
   return (
     <div style={{ height: '100vh', backgroundColor: '#0a0a0c', color: '#f3f4f6', display: 'flex', flexDirection: 'column' }}>
       {/* Üst Bar */}
-      <div style={{ background: '#121216', borderBottom: '1px solid #27272a', padding: isMobile ? '10px 12px' : '16px 24px', paddingTop: isMobile ? 'max(10px, env(safe-area-inset-top))' : 'max(16px, env(safe-area-inset-top))', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+      <div style={{ background: '#121216', borderBottom: '1px solid #27272a', padding: isMobile ? '10px 12px' : '16px 24px', paddingTop: isMobile ? 'max(10px, var(--top-inset))' : 'max(16px, var(--top-inset))', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
         <button
           type="button"
           onClick={() => {

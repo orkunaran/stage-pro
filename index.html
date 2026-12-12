@@ -7,12 +7,27 @@
     
     <!-- PWA & Apple iOS Standalone Ayarları -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="StagePro" />
     <meta name="theme-color" content="#0a0a0c" />
     <link rel="apple-touch-icon" href="/pwa-192x192.png" />
 
     <title>Stage ChordPro</title>
+    <script>
+      // iPadOS 26: ana ekrandan açılan uygulamada sol üstteki pencere düğmeleri
+      // ve sistemin üst bulanıklık şeridi içeriğin üstüne biniyor; safe-area
+      // değeri ise pencere modunda 0 geliyor. iPad'de kurulu uygulamada üstte
+      // sabit bir boşluk bırak.
+      (function () {
+        try {
+          var ua = navigator.userAgent || '';
+          var isIPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+          var standalone = window.navigator.standalone === true ||
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+          if (isIPad && standalone) document.documentElement.classList.add('ipad-standalone');
+        } catch (e) {}
+      })();
+    </script>
     <style>
       /* iPad tam ekran deneyiminde kaydırma zıplamalarını engeller */
       html, body {

@@ -274,7 +274,7 @@ export const SongList: React.FC<SongListProps> = ({
         zIndex: isMobile ? 100 : 'auto',
         transform: isMobile && !isDrawerOpen ? 'translateX(-100%)' : 'translateX(0)',
         transition: 'transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), width 0.22s ease, padding 0.22s ease',
-        paddingTop: 'max(20px, env(safe-area-inset-top))',
+        paddingTop: 'max(20px, var(--top-inset))',
         paddingBottom: isMobile ? 'max(20px, env(safe-area-inset-bottom))' : '20px',
         overflow: !isMobile && isSidebarCollapsed ? 'hidden' : 'visible',
         flexShrink: 0,
@@ -443,7 +443,7 @@ export const SongList: React.FC<SongListProps> = ({
           title="Sol Menüyü Göster"
           style={{
             position: 'fixed',
-            top: 'max(20px, calc(env(safe-area-inset-top) + 8px))',
+            top: 'max(20px, calc(var(--top-inset) + 8px))',
             left: '16px',
             background: '#18181b',
             border: '1px solid #3f3f46',
@@ -465,7 +465,7 @@ export const SongList: React.FC<SongListProps> = ({
       <div style={{ 
         flex: 1, 
         padding: isMobile ? '16px 14px' : '40px', 
-        paddingTop: isMobile ? 'max(16px, env(safe-area-inset-top))' : 'max(40px, calc(env(safe-area-inset-top) + 24px))',
+        paddingTop: isMobile ? 'max(16px, var(--top-inset))' : 'max(40px, calc(var(--top-inset) + 24px))',
         paddingBottom: isMobile ? 'max(16px, env(safe-area-inset-bottom))' : '40px',
         overflowY: 'auto',
         minWidth: 0,
