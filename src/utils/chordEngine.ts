@@ -80,7 +80,15 @@ export function transposeNote(note: string, semitones: number, preferFlat?: bool
 export function transposeChord(chord: string, semitones: number, preferFlat?: boolean): string {
   if (semitones === 0) return chord;
   const m = chord.trim().match(CHORD_RE);
-  if (!m) return chord; // bölüm etiketi vb. → olduğu gibi bırak
+  if (!m) {
+    // Akor + not: "[D (off-beat)]", "[D- off-beat]", "[Am(vurgulu)]" →
+    // baştaki akoru transpoze et, notu olduğu gibi bırak.
+    const annotated = chord.match(/^(\s*)([A-G][^\s(]*)(\s*\(.*|\s+.*)$/);
+    if (annotated && CHORD_RE.test(annotated[2])) {
+      return annotated[1] + transposeChord(annotated[2], semitones, preferFlat) + annotated[3];
+    }
+    return chord; // bölüm etiketi vb. → olduğu gibi bırak
+  }
   const [, root, suffix, bass] = m;
   const flat = preferFlat ?? root.includes('b');
   return transposeNote(root, semitones, flat) + suffix + (bass ? '/' + transposeNote(bass, semitones, flat) : '');
