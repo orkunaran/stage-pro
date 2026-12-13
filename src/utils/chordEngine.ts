@@ -24,8 +24,10 @@ const NOTE_TO_PITCH: Record<string, number> = {
 // Tam akor sembolü: kök + (isteğe bağlı) nitelik + (isteğe bağlı) /bas.
 // "Chorus", "Bridge", "Giriş", "N.C." gibi etiketler buna UYMAZ ve
 // transpoze edilmez (eskiden [Chorus] → [Dhorus] oluyordu).
+// Bölüden sonraki kısım tek nota (D/F#) ya da tam akor (G/Fmaj7) olabilir;
+// ikinci durumda notanın ekini (maj7 vb.) 4. grup tutar.
 const CHORD_RE =
-  /^([A-G](?:#|b)?)((?:maj|min|dim|aug|sus|add|alt|m|M|\d+|\/\d+|[#b+\-°ø(),])*)(?:\/([A-G](?:#|b)?))?$/;
+  /^([A-G](?:#|b)?)((?:maj|min|dim|aug|sus|add|alt|m|M|\d+|\/\d+|[#b+\-°ø(),])*)(?:\/([A-G](?:#|b)?)((?:maj|min|dim|aug|sus|add|alt|m|M|\d+|[#b+\-°ø(),])*))?$/;
 
 export function isChordSymbol(text: string): boolean {
   return CHORD_RE.test(text.trim());
@@ -89,9 +91,9 @@ export function transposeChord(chord: string, semitones: number, preferFlat?: bo
     }
     return chord; // bölüm etiketi vb. → olduğu gibi bırak
   }
-  const [, root, suffix, bass] = m;
+  const [, root, suffix, bass, bassSuffix] = m;
   const flat = preferFlat ?? root.includes('b');
-  return transposeNote(root, semitones, flat) + suffix + (bass ? '/' + transposeNote(bass, semitones, flat) : '');
+  return transposeNote(root, semitones, flat) + suffix + (bass ? '/' + transposeNote(bass, semitones, flat) + (bassSuffix || '') : '');
 }
 
 export function permanentlyTransposeChordPro(chordProText: string, semitones: number, preferFlat?: boolean): string {
