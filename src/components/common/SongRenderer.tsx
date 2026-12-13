@@ -42,8 +42,11 @@ export const SongRenderer: React.FC<SongRendererProps> = ({
         alignItems: 'center',
         gap: `${fontSize * 0.4}px`,
         padding: `${fontSize * 0.15}px ${fontSize * 0.55}px`,
-        borderLeft: '2px solid #71717a',
-        borderRight: '2px solid #71717a',
+        // Ölçü çizgileri ve hafif zemin: koyu ekranda ölçüler net ayrışsın
+        borderLeft: '2px solid #d4d4d8',
+        borderRight: '2px solid #d4d4d8',
+        background: 'rgba(255, 255, 255, 0.045)',
+        borderRadius: '3px',
         maxWidth: '100%',
         boxSizing: 'border-box',
       }}
@@ -54,7 +57,7 @@ export const SongRenderer: React.FC<SongRendererProps> = ({
           style={{
             fontSize: isRepeatToken(token) ? `${fontSize * 0.75}px` : `${fontSize * 0.95}px`,
             fontWeight: isRepeatToken(token) ? 'normal' : 'bold',
-            color: isRepeatToken(token) ? '#52525b' : '#fbbf24',
+            color: isRepeatToken(token) ? '#a1a1aa' : '#fbbf24',
             textShadow: isRepeatToken(token) ? 'none' : '0 0 8px rgba(251, 191, 36, 0.25)',
             whiteSpace: 'nowrap',
           }}
@@ -100,11 +103,12 @@ export const SongRenderer: React.FC<SongRendererProps> = ({
       {line.gridSuffix && (
         <span
           style={{
-            fontSize: `${fontSize * 0.65}px`,
+            // Tekrar (x2 vb.): kırmızı etiket, sahnede gözden kaçmasın
+            fontSize: `${fontSize * 0.7}px`,
             fontWeight: 'bold',
-            color: '#71717a',
-            background: '#18181b',
-            border: '1px solid #27272a',
+            color: '#fecaca',
+            background: 'rgba(239, 68, 68, 0.2)',
+            border: '1.5px solid #ef4444',
             borderRadius: '6px',
             padding: '3px 10px',
             whiteSpace: 'nowrap',
