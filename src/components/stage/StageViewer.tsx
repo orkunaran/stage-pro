@@ -960,10 +960,37 @@ export const StageViewer: React.FC<StageViewerProps> = ({
                 <div style={{ 
                   fontSize: `${fontSize * 0.75}px`, 
                   color: '#a1a1aa', 
-                  marginTop: '4px',
-                  fontWeight: 'bold' 
+                  marginTop: '6px',
+                  fontWeight: 'bold',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: '6px 10px'
                 }}>
-                  {currentSong.artist} • Ton: <span style={{ color: '#fff' }}>{currentKey}</span> • {effectiveScaleType} ({timeSignature})
+                  {/* Ton: akorlardan (sarı) ve bölüm adlarından (mavi) ayrışsın diye yeşil etiket */}
+                  <span
+                    title={transpose !== 0 ? `Orijinal ton: ${currentSong.baseKey}` : 'Şarkının tonu'}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'baseline',
+                      gap: '6px',
+                      background: 'rgba(52, 211, 153, 0.14)',
+                      border: '1.5px solid #34d399',
+                      color: '#6ee7b7',
+                      borderRadius: '8px',
+                      padding: '2px 10px',
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    <span style={{ fontSize: '0.75em', letterSpacing: '0.5px', opacity: 0.85 }}>TON</span>
+                    <span style={{ fontSize: '1.35em', fontWeight: 800, color: '#a7f3d0' }}>{currentKey}</span>
+                    {transpose !== 0 && (
+                      <span style={{ fontSize: '0.75em', color: '#a1a1aa', fontWeight: 600 }}>
+                        (orijinal {currentSong.baseKey})
+                      </span>
+                    )}
+                  </span>
+                  <span>{currentSong.artist} • {effectiveScaleType} ({timeSignature})</span>
                 </div>
               </div>
             )}
