@@ -433,6 +433,12 @@ export const SongList: React.FC<SongListProps> = ({
             accept=".json" 
             style={{ display: 'none' }} 
           />
+          <span
+            title="Bu cihazda çalışan uygulama sürümü"
+            style={{ fontSize: '10px', color: '#52525b', marginTop: '4px' }}
+          >
+            Sürüm: {new Date(__BUILD_TIME__).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
+          </span>
         </div>
       </div>
 

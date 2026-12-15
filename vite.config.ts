@@ -4,6 +4,10 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Uygulamada görünen sürüm etiketi (cihazın hangi sürümü çalıştırdığını görmek için)
+  define: {
+    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+  },
   plugins: [
     react(),
     // Uygulama dosyalarını telefona önbelleğe alır: internet olmayan bir
